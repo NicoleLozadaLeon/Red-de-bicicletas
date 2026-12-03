@@ -1,0 +1,49 @@
+# Configuración central del proyecto. Todas las rutas son relativas a la raíz del proyecto.
+proyecto: Inteligencia de movilidad para bicicletas compartidas
+semilla: 42
+
+fuente:
+  nombre: Capital Bikeshare (Washington D. C.)
+  url_base: https://s3.amazonaws.com/capitalbikeshare-data
+  patron_archivo: "{yyyymm}-capitalbikeshare-tripdata.zip"
+  meses: ["202501", "202502", "202503", "202504", "202505", "202506",
+          "202507", "202508", "202509", "202510", "202511", "202512"]
+  gbfs: https://gbfs.capitalbikeshare.com/gbfs/2.3/gbfs.json
+
+rutas:
+  raw_zip: datos/raw/zip
+  raw_csv: datos/raw/csv
+  lakehouse: datos/lakehouse
+  landing_streaming: datos/landing/gbfs
+  reportes: reportes
+  registros: reportes/registros
+  figuras_h1: reportes/01_hito1_segmentacion/figuras
+  figuras_h2: reportes/02_hito2_almacenamiento/figuras
+  figuras_h3: reportes/03_hito3_arquitectura_gobierno/figuras
+
+calidad:
+  # Área de servicio aproximada (DC, Arlington, Alexandria, Montgomery, Fairfax, Prince George's)
+  bbox: {lat_min: 38.70, lat_max: 39.20, lng_min: -77.50, lng_max: -76.80}
+  duracion_min_seg: 60
+  duracion_max_horas: 24
+
+# Supuestos de negocio para estimar beneficios (REFERENCIALES: validar con Finanzas antes de decidir).
+# Se usan escenarios bajo / base / alto para mostrar la sensibilidad de cada estimación.
+supuestos_negocio:
+  tarifa_desbloqueo_casual_usd: 1.00
+  tarifa_minuto_clasica_casual_usd: 0.05
+  tarifa_minuto_electrica_casual_usd: 0.15
+  tarifa_minuto_electrica_miembro_usd: 0.10
+  minutos_incluidos_miembro: 45
+  membresia_anual_usd: 95.0
+  viajes_por_usuario_casual_anio: 4        # para convertir viajes casuales en personas (no hay ID de usuario)
+  conversion_campana: {bajo: 0.005, base: 0.01, alto: 0.02}
+  viajes_perdidos_por_estacion_vacia: {bajo: 0.01, base: 0.03, alto: 0.05}
+  captura_nueva_estacion: {bajo: 0.05, base: 0.10, alto: 0.20}
+  costo_estacion_nueva_usd: 60000
+  costo_operativo_anual_estacion_usd: 4000
+  costo_rebalanceo_anual_usd: 150000
+
+spark:
+  driver_memory: 8g
+  shuffle_partitions: 32

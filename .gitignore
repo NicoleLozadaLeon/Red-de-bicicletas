@@ -1,0 +1,19 @@
+# Entorno y herramientas locales (se recrean con codigo/entorno/setup.ps1)
+.venv/
+.herramientas/
+node_modules/
+
+# Datos: se descargan de la fuente pública con codigo/pipelines/p01_descarga.py (≈ 4 GB con el lakehouse)
+datos/
+
+# Salidas generadas al ejecutar (registros, figuras, logs)
+reportes/
+
+# Artefactos temporales
+__pycache__/
+.ipynb_checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log
+*.pyc
+~$*
